@@ -128,6 +128,22 @@ class RulesEdgeCasesTest extends TestCase
         );
     }
 
+    public function testLikeInvalidPattern()
+    {
+        foreach (array('^[1-', array('^[1-', 'i')) as $args) {
+            $validator = new Validator\LIVR(array('code' => array('like' => $args)));
+
+            try {
+                $validator->prepare();
+            } catch (\Exception $e) {
+                $this->assertStringContainsString('invalid pattern', $e->getMessage());
+                continue;
+            }
+
+            $this->fail('Building the validator should fail');
+        }
+    }
+
     public function testUrlPortAndHost()
     {
         $validator = new Validator\LIVR(array('url' => 'url'));
