@@ -200,6 +200,12 @@ class Text
             $re .= $flags;
         };
 
+        // An invalid pattern is an error of the schema, not of the value: preg_match returns false
+        // for it, with a warning
+        if (@preg_match($re, '') === false) {
+            throw new \Exception('LIVR: "like" got an invalid pattern: ' . $re);
+        }
+
         return function ($value) use ($re) {
             if (!isset($value) or $value === '') {
                 return;
