@@ -105,7 +105,7 @@ Use Composer for installation LIVR. Create composer.json file with following con
 ```json
     {
         "require": {
-            "validator/livr": "dev-master"
+            "validator/livr": "^2.5"
         }
     }
 ```
